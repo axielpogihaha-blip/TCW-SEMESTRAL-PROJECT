@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptED | ChatGPT in the CpE Classroom</title>
+<meta name="description" content="A research website on how first-year Computer Engineering students at Batangas State University – Alangilan Campus view ChatGPT as a learning tool and how it relates to academic performance.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B3122D;--red-dark:#8E0E24;--ink:#1B2240;--muted:#4A5373;--paper:#F4F6FB;--gold:#F2B705;--line:#D5DAE8;
+--head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:1.0625rem/1.65 var(--body);color:var(--ink);background:#fff}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0 0 .6em}
+p{max-width:70ch;margin:0 0 1em}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{font:800 1.4rem var(--head);color:var(--ink);text-decoration:none}
+.brand span{color:var(--red)}
+nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+nav a{display:block;padding:8px 12px;border-radius:6px;color:var(--ink);text-decoration:none}
+nav a:hover{background:var(--paper)}
+.menu-btn{display:none;border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:6px;font:700 1rem var(--body);color:var(--ink)}
+
+/* hero */
+.hero{background:var(--red);color:#fff;padding:56px 0 72px}
+.hero :focus-visible{outline-color:#fff}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800;letter-spacing:-.01em}
+.lead{font-size:1.15rem}
+.orig{background:rgba(0,0,0,.2);padding:12px 14px;border-radius:8px;font-size:.92rem;max-width:60ch}
+.btn{display:inline-block;background:#fff;color:var(--red-dark);padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none;margin:6px 8px 0 0}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff;padding:10px 18px}
+.chat{background:#fff;color:var(--ink);border-radius:16px;padding:20px;box-shadow:10px 10px 0 var(--ink)}
+.msg{padding:12px 14px;border-radius:14px;max-width:90%;margin:0 0 14px;font-size:.98rem;line-height:1.5}
+.msg:last-child{margin-bottom:0}
+.who{display:block;font-size:.8rem;font-weight:700;margin-bottom:2px;opacity:.75}
+.you{background:var(--paper);margin-left:auto;border-bottom-right-radius:4px}
+.ai{background:var(--ink);color:#fff;border-bottom-left-radius:4px}
+.dots i{display:inline-block;width:8px;height:8px;margin:4px 3px 0 0;border-radius:50%;background:#fff;animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none}html{scroll-behavior:auto}}
+
+/* sections */
+section{padding:64px 0}
+.alt{background:var(--paper)}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:800}
+.sub{color:var(--muted);font-size:1.1rem}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;margin-top:28px}
+.panel{background:#fff;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:0 10px 10px 0;padding:20px 22px}
+.panel ul,.tabpanel ul{padding-left:1.2rem;margin:0}
+li{margin:.45em 0}
+
+/* framework */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;margin:28px 0 8px}
+.step{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:16px 18px}
+.step h3{font-size:1.1rem;margin-bottom:.3em}
+.step p{font-size:.97rem;margin:0}
+.arrow{align-self:center;font:800 1.7rem var(--head);color:var(--red)}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin-top:44px}
+[role=tab]{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 16px;font:700 1rem var(--body);color:var(--muted);cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.tabpanel{padding:20px 0 4px;max-width:75ch}
+
+/* table */
+.scroll{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);color:#fff;font-family:var(--head)}
+td:first-child{font-weight:700;min-width:150px}
+
+/* self-check */
+fieldset{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0 0;background:#fff}
+legend{font-weight:700;padding:0 6px}
+label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;cursor:pointer}
+label:hover{background:var(--paper)}
+input[type=radio]{accent-color:var(--red);margin-top:.35em}
+.tip{margin-top:14px;padding:14px 16px;background:#FFF6D6;border-left:6px solid var(--gold);border-radius:0 8px 8px 0;min-height:3.4em}
+
+/* significance */
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:28px}
+.card{background:#fff;border-top:5px solid var(--red);padding:18px 20px}
+.card p{font-size:.98rem;margin:0}
+
+/* developers, references */
+.devs{columns:2;column-gap:40px;padding-left:1.6rem;margin:24px 0 0;font-weight:700}
+.devs li{break-inside:avoid;padding:3px 0}
+.refs p{padding-left:2rem;text-indent:-2rem;margin:.9em 0;overflow-wrap:anywhere}
+footer{background:var(--ink);color:#DFE3F2;padding:28px 0;font-size:.92rem}
+footer p{margin:0}
+
+@media (max-width:780px){
+ .menu-btn{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line)}
+ nav.open{display:block}
+ nav ul{flex-direction:column;padding:8px 20px}
+ .hero-grid,.two{grid-template-columns:1fr}
+ .hero{padding:40px 0 56px}
+ section{padding:48px 0}
+ .flow{grid-template-columns:1fr}
+ .arrow{text-align:center;transform:rotate(90deg)}
+ .devs{columns:1}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+ <div class="wrap">
+  <a class="brand" href="#home">Prompt<span>ED</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+   <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#discussion">Discussion</a></li>
+    <li><a href="#significance">Significance</a></li>
+    <li><a href="#developers">Developers</a></li>
+    <li><a href="#references">References</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="hero" id="home">
+ <div class="wrap hero-grid">
+  <div>
+   <h1>ChatGPT in the CpE classroom: what freshmen think, and what it does to their grades</h1>
+   <p class="lead">A research website on how first-year Computer Engineering students at Batangas State University – Alangilan Campus see ChatGPT as a learning tool.</p>
+   <p class="orig"><strong>Assigned topic:</strong> AI Intervention: Perceptions Toward the Pedagogical Use of ChatGPT and Its Impact on the Academic Performance of Freshmen Computer Engineering Students of Batangas State University – Alangilan Campus</p>
+   <a class="btn" href="#introduction">Start reading</a>
+   <a class="btn ghost" href="#try">Try the self-check</a>
+  </div>
+  <div class="chat" aria-hidden="true">
+   <div class="msg you"><span class="who">Freshman</span>Can an AI assistant help me pass Programming 1 without hurting my grades?</div>
+   <div class="msg ai"><span class="who">AI assistant</span>
+    <span class="dots" hidden><i></i><i></i><i></i></span>
+    <span id="reply-text">It depends on how you use it. Our study asks what freshmen think about ChatGPT in class, then looks at how those views connect to academic performance.</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- INTRODUCTION AND BACKGROUND -->
+<section id="introduction">
+ <div class="wrap">
+  <h2>Introduction and background</h2>
+  <p class="sub">Why a chatbot became a classroom question.</p>
+  <div class="two">
+   <div>
+    <h3>Background</h3>
+    <p>Since its public release in late 2022, ChatGPT has become one of the most talked-about tools in education. It can explain a lesson, suggest code, and answer follow-up questions at any hour, which is why many students try it on their own (Kasneci et al., 2023).</p>
+    <p>Schools and teachers are still working out what this means for learning. Researchers report both promise and risk, including uneven accuracy and the chance that students lean on the tool instead of practicing (Lo, 2023; UNESCO, 2023).</p>
+    <p>Our study looks at one group: first-year Computer Engineering students at Batangas State University – Alangilan Campus. We ask what they think about using ChatGPT for learning, and how those views relate to their academic performance.</p>
+   </div>
+   <aside class="panel">
+    <h3>Why this matters to CpE freshmen</h3>
+    <ul>
+     <li>They are new to college, so the study habits they build now can last for years.</li>
+     <li>First-year CpE courses lean on programming and problem solving, where AI can either help students learn or replace their practice.</li>
+     <li>How students see ChatGPT shapes how they use it, and how they use it may shape their grades.</li>
+     <li>Clear, local evidence helps teachers give guidance that fits real students.</li>
+    </ul>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<!-- DISCUSSION -->
+<section class="alt" id="discussion">
+ <div class="wrap">
+  <h2>Discussion of the topic</h2>
+  <p class="sub">Three ideas connect in this study: what students believe, how they use ChatGPT, and how they perform.</p>
+  <!-- TODO (group): replace these boxes with the exact variables and indicators from your study -->
+  <div class="flow">
+   <div class="step"><h3>Perceptions</h3><p>Is ChatGPT useful, easy to use, trustworthy, and fair to use in class?</p></div>
+   <div class="arrow" aria-hidden="true">→</div>
+   <div class="step"><h3>Pedagogical use</h3><p>Explaining lessons, helping with code, making practice questions, giving feedback.</p></div>
+   <div class="arrow" aria-hidden="true">→</div>
+   <div class="step"><h3>Academic performance</h3><p>Grades, real understanding of the lessons, and study habits.</p></div>
+  </div>
+  <p>Perceptions come first because Davis (1989) found that perceived usefulness and ease of use strongly influence whether people accept a new technology.</p>
+
+  <div class="tabs" role="tablist" aria-label="ChatGPT in learning">
+   <button role="tab" id="t1" aria-selected="true" aria-controls="p1">Opportunities</button>
+   <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Concerns</button>
+   <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">Using it well</button>
+  </div>
+  <div class="tabpanel" role="tabpanel" id="p1" aria-labelledby="t1">
+   <ul>
+    <li>Explanations that can be reworded until the idea makes sense, any time of day (Kasneci et al., 2023).</li>
+    <li>Quick examples and practice questions that support personalized learning (Baidoo-Anu &amp; Owusu Ansah, 2023).</li>
+    <li>Help reading an error message or tracing why a program does not run.</li>
+    <li>A starting outline that helps students get past a blank page.</li>
+   </ul>
+  </div>
+  <div class="tabpanel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+   <ul>
+    <li>Answers can sound confident and still be wrong, so accuracy varies (Lo, 2023).</li>
+    <li>Relying on the tool too much can replace the practice that builds skill (Kasneci et al., 2023).</li>
+    <li>Passing off AI-written work as one’s own raises academic integrity issues.</li>
+    <li>Bias and privacy are open concerns, so a human-centered approach is recommended (Baidoo-Anu &amp; Owusu Ansah, 2023; UNESCO, 2023).</li>
+   </ul>
+  </div>
+  <div class="tabpanel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+   <ul>
+    <li>Ask for explanations and hints before asking for final answers.</li>
+    <li>Try the problem first, then use ChatGPT to check your work.</li>
+    <li>Verify answers against your notes, textbook, or instructor.</li>
+    <li>Follow your teacher’s rules and say when AI helped you.</li>
+    <li>Keep personal information out of your prompts.</li>
+   </ul>
+  </div>
+
+  <h3 style="margin-top:44px">Key terms</h3>
+  <div class="scroll">
+   <table>
+    <thead><tr><th scope="col">Term</th><th scope="col">Meaning in this study</th></tr></thead>
+    <tbody>
+     <tr><td>Generative AI</td><td>Artificial intelligence that produces new text, code, or images from a prompt.</td></tr>
+     <tr><td>ChatGPT</td><td>A chatbot from OpenAI, built on a large language model, that answers questions in conversation.</td></tr>
+     <tr><td>Pedagogical use</td><td>Using a tool to support teaching and learning, such as explaining, practicing, and giving feedback.</td></tr>
+     <tr><td>Perception</td><td>What a student believes about the tool’s usefulness, ease of use, trustworthiness, and fairness.</td></tr>
+     <tr><td>Academic performance</td><td>How well a student does in coursework, shown by grades and real understanding.</td></tr>
+    </tbody>
+   </table>
+  </div>
+
+  <h3 id="try" style="margin-top:44px">Try the self-check</h3>
+  <p>Pick the way you most often use ChatGPT for school and see a tip.</p>
+  <fieldset id="check">
+   <legend>How do you use ChatGPT for school?</legend>
+   <label><input type="radio" name="use" data-tip="Good use. Afterward, restate the idea in your own words and compare it with your lecture notes."> Explain a topic I don’t understand</label>
+   <label><input type="radio" name="use" data-tip="Ask what the error means before asking for a fix. Then rewrite the fix yourself so you can do it again on an exam."> Fix an error in my code</label>
+   <label><input type="radio" name="use" data-tip="Risky. Submitting AI-written work as your own can break academic integrity rules, and you skip the practice that builds skill. Draft first, then ask for feedback."> Write my assignment for me</label>
+   <label><input type="radio" name="use" data-tip="Strong habit. You did the thinking first and the AI is a second opinion. If the answers differ, confirm with a trusted source."> Check my answer after I solved it</label>
+   <div class="tip" id="tip" aria-live="polite">Choose an option above to see a tip.</div>
+  </fieldset>
+ </div>
+</section>
+
+<!-- SIGNIFICANCE -->
+<section id="significance">
+ <div class="wrap">
+  <h2>Significance of the topic</h2>
+  <p class="sub">Who can use what this study finds.</p>
+  <div class="grid4">
+   <div class="card"><h3>Students</h3><p>See their own views and habits reflected back, and learn which ways of using ChatGPT support learning.</p></div>
+   <div class="card"><h3>Educators</h3><p>Get evidence on how freshmen actually use ChatGPT, to design activities, rules, and assessments that fit.</p></div>
+   <div class="card"><h3>The institution</h3><p>Batangas State University – Alangilan Campus can use the findings to shape classroom guidelines on AI, in line with the human-centered approach urged by UNESCO (2023).</p></div>
+   <div class="card"><h3>Researchers and future students</h3><p>Gain a local baseline for later studies and a starting point for freshmen who join the program next.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- DEVELOPERS -->
+<section class="alt" id="developers">
+ <div class="wrap">
+  <h2>Website developers</h2>
+  <p class="sub">Group 1, CpE-1101, GEd 104 Semestral Project</p>
+  <!-- TODO (group): replace with real names, arranged alphabetically by surname -->
+  <ol class="devs">
+   <li>SURNAME, FIRST NAME MI.</li><li>SURNAME, FIRST NAME MI.</li><li>SURNAME, FIRST NAME MI.</li>
+   <li>SURNAME, FIRST NAME MI.</li><li>SURNAME, FIRST NAME MI.</li><li>SURNAME, FIRST NAME MI.</li>
+   <li>SURNAME, FIRST NAME MI.</li><li>SURNAME, FIRST NAME MI.</li><li>SURNAME, FIRST NAME MI.</li>
+   <li>SURNAME, FIRST NAME MI.</li>
+  </ol>
+ </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+ <div class="wrap">
+  <h2>References</h2>
+  <p class="sub">Sources are listed in APA 7th edition.</p>
+  <!-- TODO (group): add more sources, especially Philippine studies, and check each link opens -->
+  <div class="refs">
+   <p>Baidoo-Anu, D., &amp; Owusu Ansah, L. (2023). Education in the era of generative artificial intelligence (AI): Understanding the potential benefits of ChatGPT in promoting teaching and learning. <em>Journal of AI, 7</em>(1), 52–62. <a href="https://doi.org/10.61969/jai.1337500">https://doi.org/10.61969/jai.1337500</a></p>
+   <p>Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. <em>MIS Quarterly, 13</em>(3), 319–340. <a href="https://doi.org/10.2307/249008">https://doi.org/10.2307/249008</a></p>
+   <p>Kasneci, E., Sessler, K., Küchemann, S., Bannert, M., Dementieva, D., Fischer, F., Gasser, U., Groh, G., Günnemann, S., Hüllermeier, E., Krusche, S., Kutyniok, G., Michaeli, T., Nerdel, C., Pfeffer, J., Poquet, O., Sailer, M., Schmidt, A., Seidel, T., … Kasneci, G. (2023). ChatGPT for good? On opportunities and challenges of large language models for education. <em>Learning and Individual Differences, 103</em>, Article 102274. <a href="https://doi.org/10.1016/j.lindif.2023.102274">https://doi.org/10.1016/j.lindif.2023.102274</a></p>
+   <p>Lo, C. K. (2023). What is the impact of ChatGPT on education? A rapid review of the literature. <em>Education Sciences, 13</em>(4), Article 410. <a href="https://doi.org/10.3390/educsci13040410">https://doi.org/10.3390/educsci13040410</a></p>
+   <p>UNESCO. (2023). <em>Guidance for generative AI in education and research</em>. <a href="https://doi.org/10.54675/EWZM9535">https://doi.org/10.54675/EWZM9535</a></p>
+  </div>
+  <h3 style="margin-top:32px">Image credits</h3>
+  <!-- TODO (group): if you add photos or infographics from other sources, credit each one here in APA format -->
+  <p>All illustrations on this site were made by the group using HTML and CSS. No outside images are used.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap"><p>PromptED, a semestral project in GEd 104, Batangas State University – Alangilan Campus, 2026.</p></div>
+</footer>
+
+<script>
+(function(){
+ var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+ btn.addEventListener('click',function(){btn.setAttribute('aria-expanded',nav.classList.toggle('open'))});
+ nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+
+ var dots=document.querySelector('.dots'),txt=document.getElementById('reply-text');
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  dots.hidden=false;txt.hidden=true;
+  setTimeout(function(){dots.hidden=true;txt.hidden=false},1400);
+ }
+
+ var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+ function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+ tabs.forEach(function(t,i){
+  t.addEventListener('click',function(){pick(t)});
+  t.addEventListener('keydown',function(e){
+   var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+   if(n){var m=tabs[(i+n+tabs.length)%tabs.length];m.focus();pick(m)}
+  });
+ });
+
+ var tip=document.getElementById('tip');
+ document.getElementById('check').addEventListener('change',function(e){if(e.target.dataset.tip)tip.textContent=e.target.dataset.tip});
+})();
+</script>
+</body>
+</html>
